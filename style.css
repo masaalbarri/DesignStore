@@ -1,0 +1,737 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+      
+}
+:root {
+    --main-color: #d6336c; /* أغمق */
+}
+:root { --nav-h: 65px; }
+html{
+    scroll-behavior: smooth;
+}
+body{
+    font-family: 'Playfair Display', serif;
+    
+    
+}
+nav {
+    z-index: 10;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 100%;
+    height: 65px;
+    background-color: #f5ede3e9;
+    color: #f5617f;
+    box-shadow: 0 0 10px 2px #f988af;
+    
+    padding: 0 15px;
+}
+
+.logo {
+    height: 80px;
+    width: 130px;
+}
+
+
+.logo:hover {
+    cursor: pointer;
+}
+
+nav .cart i {
+    font-size: 27px;
+    color: var(--main-color);
+}
+
+nav ul {
+    width: 40%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    list-style: none;
+}
+
+nav ul li {
+    padding-bottom: 5px;
+}
+
+nav ul a {
+    text-decoration: none;
+    color: var(--main-color);
+    font-size: 20px;
+    font-weight: bold;
+    padding-bottom: 5px;
+    
+
+}
+
+nav ul a:hover {
+   border-bottom: 3px solid var(--main-color);
+}
+
+/* 🌸 جعل الـ nav متجاوب */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column; /* يجعل العناصر فوق بعضها */
+        height: auto;
+        padding: 10px 0;
+    }
+
+    .logo {
+        height: 60px;
+        width: 100px;
+        margin-bottom: 10px;
+    }
+
+    nav ul {
+        flex-direction: column; /* تحويل القائمة إلى عمودية */
+        width: 100%;
+        align-items: center;
+        gap: 10px;
+        margin: 10px 0;
+    }
+
+    nav ul li {
+        padding: 0;
+    }
+
+    nav ul a {
+        font-size: 18px;
+    }
+
+    nav .cart {
+        margin-top: 5px;
+    }
+}
+
+/* 💻 الشاشات المتوسطة */
+@media (max-width: 1024px) and (min-width: 769px) {
+    nav ul {
+        width: 60%;
+    }
+
+    nav ul a {
+        font-size: 18px;
+    }
+}
+
+
+/* end nav */
+
+/* start home */
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap; /* يسمح للعناصر بالنزول تحت بعضها عند صغر الشاشة */
+    background-color: #f6ededca;
+    width: 100%;
+    min-height: 100vh;
+    color: rgb(61, 58, 58);
+    transition: 0.5s;
+    padding: 20px; /* لإعطاء مسافة من الأطراف على الشاشات الصغيرة */
+    
+}
+
+main .text {
+    width: 30%;
+    line-height: 30px;
+    min-width: 280px; /* يمنع تصغير النصوص أكثر من اللازم */
+    text-align: left;
+}
+
+main .text .title {
+    color: var(--main-color);
+}
+
+main .text button {
+    padding: 10px;
+    height: 40px;
+    width: 120px;
+    color: white;
+    background-color: var(--main-color);
+    font-weight: bold;
+    border-radius: 10px;
+    border: none;
+    transition: 0.5s;
+    font-size: 18px;
+    margin-top: 20px;
+    animation: floatUp 3s linear infinite;
+}
+
+main img {
+    max-width: 40%;
+    min-width: 250px; /* يمنع صغر الصورة كثيرًا */
+    height: auto;
+    animation: floatUp 3s linear infinite;
+}
+
+/* عند تحريك المؤشر على الزر */
+main .text button:hover {
+    cursor: pointer;
+    color: var(--main-color);
+    background-color: white;
+    animation-play-state: paused;
+}
+
+/* حركة الصورة والزر */
+@keyframes floatUp {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-20px); } 
+  100% { transform: translateY(0); }
+}
+
+/* 📱 الموبايل (شاشات صغيرة أقل من 768px) */
+@media (max-width: 768px) {
+    main {
+        flex-direction: column; /* يجعل العناصر فوق بعضها */
+        text-align: center;
+        /* margin-top: 300px; */
+    }
+
+    main .text {
+        margin-top: 20px;
+        margin-bottom: 0px;
+        width: 90%;
+        text-align: center;
+    }
+
+    main img {
+        max-width: 80%;
+        margin-top: 20px;
+    }
+}
+
+/* 💻 الشاشات المتوسطة (بين 768px و1024px) */
+@media (max-width: 1024px) and (min-width: 769px) {
+    main .text {
+        width: 45%;
+        margin-top: 100px;
+    }
+
+    main img {
+        max-width: 45%;
+    }
+}
+
+
+/* end main */
+
+
+.about{
+    width: 90%;
+    margin:50px auto;
+    text-align: center;
+    color: rgb(46, 45, 45);
+    min-height: 600px;
+    
+}
+.about h2{
+    color:var(--main-color);
+    margin: 20px;
+}
+.about .pp{
+    margin: 10px auto;
+    background-color: #fceedae9;
+    width: 50%;
+    padding: 15px;
+    border-radius: 10px;
+    transition: 0.5s;
+
+    
+}
+.about .pp:hover{
+    cursor: pointer;
+    background-color:var(--main-color) ;
+    color:#fceedae9 ;
+    font-size: large;
+    width: 60%;
+}
+.about h3{
+    color: var(--main-color);
+    margin-top: 50px;
+}
+.about .container-why{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-items: center;
+    margin-top:50px;
+
+}
+
+
+/* 📱 الشاشات الصغيرة (أقل من 768px) */
+@media (max-width: 768px) {
+    .about .container-why {
+        flex-direction: column; /* العناصر فوق بعضها */
+        align-items: center; /* في المنتصف */
+        text-align: center; /* توسيط النصوص إن وُجدت */
+        margin-top: 80px; /* فراغ إضافي في الأعلى */
+        
+    }
+    .about{
+        margin-bottom: 600px;
+    }
+
+    .about .container-why > * {
+        width: 90%; /* يجعل كل عنصر يحتل عرض مريح على الجوال */
+    }
+    .about .container-why .box{
+        width: 80%;
+        margin-bottom: 10px;
+    }
+}
+
+/* 💻 الشاشات المتوسطة (768px إلى 1024px) */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .about .container-why {
+        justify-content: center;
+        gap: 40px;
+    }
+
+    .about .container-why > * {
+        width: 45%; /* عنصران في الصف الواحد */
+    }
+}
+
+/* 🖥️ الشاشات الكبيرة */
+@media (min-width: 1025px) {
+    .about .container-why > * {
+        width: 30%; /* ثلاثة عناصر في الصف الواحد مثلاً */
+    }
+}
+.about .box{
+    border: 2px solid var(--main-color);
+    border-radius: 10px;
+    height: 190px;
+    width: 18%;
+    text-align: center;
+    display: flex;
+    flex-direction: column; /* يجعل العناصر عمودية */
+    justify-content: center; /* توسيط عمودي */
+    align-items: center;
+    /* background-image: url("imgs/photo_2025-10-20_08-16-09.jpg");
+    background-size: cover; 
+    background-position: center;
+    background-repeat: no-repeat; 
+     */
+     background-color:#fceedae9 ;
+     font-weight: bold;
+     transition: 0.5s;
+    
+}
+.about .box:hover {
+    cursor: pointer;
+    background-color: var(--main-color);
+    color: white;
+}
+.about .box:hover i{
+    color: #fceedae9;
+}
+.about .box i{
+    font-size: 24px;
+    color:var(--main-color) ;
+}
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* end about */
+
+/* start products */
+.products{
+    /* height: 1000px; */
+    background-color: #f6ededca;
+    padding: 20px;
+    text-align: center;
+    perspective: 700px;
+    
+}
+.products h2{
+    color:var(--main-color);
+    margin: 20px;
+
+}
+.container-pro{
+    display: flex;
+    justify-content:space-around ;
+    flex-wrap: wrap;
+    width: 80%;
+    margin: auto;
+    
+    
+    
+}
+.products .container-pro .box,.front,.back{
+    width: 250px;
+    height: 350px;
+    border-radius: 10px;
+    padding: 10px;
+}
+.container-pro .box{
+    position: relative;
+    transform-style: preserve-3d;
+    transition: 0.5s;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+.container-pro .box:hover{
+    transform: rotateY(180deg);
+}
+.container-pro .front{
+    background-color: red;
+    position: absolute;
+    z-index: 3;
+    backface-visibility: hidden;
+    background-color:white;
+    border:#f5617f 1px solid;
+    
+}
+.container-pro .back{
+    background-color:white;
+    position: absolute;
+    color: rgb(46,45 green,45 blue);
+    transform: rotateY(-180deg);
+    /* text-align: center; */
+    
+}
+.container-pro .box img{
+    width: 100%;
+    height: 50%;
+    border-radius: 10px 10px 0 0;
+}
+.container-pro .box .front h3{
+    margin-top:30px;
+    color: var(--main-color);
+}
+.container-pro .box .stars{
+    color: rgb(255, 213, 0);
+    margin-top: 10px;
+
+}
+.container-pro .box .back h3{
+    margin-top: 60px;
+    color:var(--main-color) ;
+    font-weight: bold;
+}
+.container-pro .box .back span{
+    color: red;
+    margin-top: 10px;
+    display: block;
+    font-weight: bold;
+}
+.container-pro .box .back button{
+    padding: 7px;
+    border: none;
+    border-radius: 10px;
+    width: 100px;
+    margin-top: 15px;
+    color: white;
+    background-color: var(--main-color);
+    transition: 0.5s;
+}
+.container-pro .box .back button:hover{
+    cursor: pointer
+    ;
+    background-color: #fceedaff;
+    color: var(--main-color);
+}
+/* end products */
+
+
+/* start Reviews */
+.Reviews {
+    padding: 10px;
+    text-align: center;
+    min-height: 750px;
+}
+
+.container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap; /* تسمح بتكديس العناصر */
+    gap: 20px;
+}
+
+.Reviews h2 {
+    color: var(--main-color);
+    margin: 20px;
+}
+
+.right img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    animation: floatUp 3s linear infinite;
+}
+
+.left .article {
+    border: var(--main-color) 2px solid;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    border-radius: 10px;
+    color: rgb(46,45,45);
+    padding: 15px;
+    margin: 20px;
+    width: 400px;
+    text-align: left;
+    transition: 0.5s;
+    background-color: #fceedaff;
+}
+
+.left .article img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: var(--main-color) 1px solid;
+}
+
+.left .article h3 {
+    color: var(--main-color);
+}
+
+.left .article .tex {
+    margin-left: 7px;
+}
+
+.article:hover {
+    cursor: pointer;
+    box-shadow: 0 0 10px 2px #f988af;
+    transform: translateX(15px);
+}
+
+.left .article .tex i {
+    color: rgb(46,45,45);
+    font-size: 24px;
+    margin-top: 5px;
+    opacity: 0;
+    transition: 0.5s;
+}
+
+.left .article:hover i {
+    opacity: 1;
+}
+
+.left .article i:hover {
+    font-size: 28px;
+    color: var(--main-color);
+}
+
+/* ----------------------- */
+/* 📱 جعل القسم متجاوب */
+/* ----------------------- */
+
+/* للأجهزة اللوحية */
+@media (max-width: 992px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .left .article {
+        width: 80%;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .left .article .tex {
+        margin-left: 0;
+    }
+
+    .right img {
+        display: none;
+    }
+}
+
+/* للهواتف */
+@media (max-width: 576px) {
+    .left .article {
+        width: 90%;
+        padding: 10px;
+    }
+    
+
+    .left .article img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .right img {
+        display: none;
+    }
+
+    .Reviews h2 {
+        font-size: 20px;
+    }
+}
+
+
+/* end .Reviews */
+
+/* start contact us */
+
+.contact {
+  background-color: #f6ededca;
+  padding: 60px 10%;
+  color: #333;
+}
+
+.contact-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.contact-info {
+  flex: 1;
+  min-width: 280px;
+}
+
+.contact-info h2 {
+  color: var(--main-color);
+  margin-bottom: 10px;
+}
+
+.contact-info ul {
+  list-style: none;
+  padding: 0;
+}
+
+.contact-info li {
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+.contact-info i {
+  color: var(--main-color);
+  margin-right: 10px;
+  transition: 0.5s;
+}
+
+.social-links a {
+  color: var(--main-color);
+  font-size: 20px;
+  margin-right: 15px;
+  transition: transform 0.3s ease;
+}
+
+.social-links i:hover {
+  transform: scale(1.5);
+}
+
+.contact-form {
+  flex: 1;
+  min-width: 230px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  border: 1px solid var(--main-color);
+  border-radius: 10px;
+  padding: 10px;
+  outline: none;
+  font-size: 15px;
+  color: rgb(46, 45, 45);
+}
+
+.contact-form button {
+  background-color: var(--main-color);
+  color: #fceedaff;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.contact-form button:hover {
+  color: var(--main-color);
+  background-color: white;
+  font-weight: bold;
+}
+
+/* ------------------------------ */
+/* 📱 جعل القسم متجاوب على الهواتف */
+/* ------------------------------ */
+@media (max-width: 768px) {
+  .contact-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contact-info, 
+  .contact-form {
+    width: 100%; /* تجعل العرض كاملاً */
+  }
+
+  .contact-form {
+    max-width: 500px; /* للحفاظ على شكل جميل في منتصف الشاشة */
+  }
+}
+
+
+
+
+
+
+.float-arrow {
+  position: fixed;       /* يبقى ثابتًا على الشاشة */
+  bottom: 30px;
+  right: 25px;
+  background-color: var(--main-color);
+  color: white;
+  font-size: 22px;
+  padding: 14px 16px;
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  z-index: 1000;         /* يبقى فوق كل شيء */
+  animation: float 2s ease-in-out infinite;
+  transition: 0.5s;
+}
+
+.float-arrow:hover {
+  color: var(--main-color);
+  background-color: white;
+  transform: scale(1.1);
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+@media (max-width: 768px) {
+    main img,
+    main .text button,
+    .right img {
+        animation: none;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
